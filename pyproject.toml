@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "retry-scheduler-service"
+version = "0.1.0"
+description = "A internal Retry Scheduler service that accepts jobs, retries failed downstream requests with backoff, and tracks their state over time."
+readme = "README.md"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+where = ["src"]
