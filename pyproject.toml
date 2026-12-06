@@ -8,6 +8,28 @@ version = "0.1.0"
 description = "A internal Retry Scheduler service that accepts jobs, retries failed downstream requests with backoff, and tracks their state over time."
 readme = "README.md"
 requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.115.2,<1",
+    "httpx>=0.28,<1",
+    "pydantic>=2,<3",
+    "uvicorn>=0.29,<1",
+]
 
-[tool.setuptools.packages.find]
-where = ["src"]
+[project.optional-dependencies]
+test = ["pytest>=8,<10"]
+
+[tool.setuptools]
+package-dir = {retry_scheduler = "src"}
+packages = [
+    "retry_scheduler",
+    "retry_scheduler.config",
+    "retry_scheduler.database",
+    "retry_scheduler.repositories",
+    "retry_scheduler.routers",
+    "retry_scheduler.schemas",
+    "retry_scheduler.services",
+    "retry_scheduler.worker",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
